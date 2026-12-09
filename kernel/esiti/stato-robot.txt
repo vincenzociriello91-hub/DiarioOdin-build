@@ -1,4 +1,4 @@
-=== robot | 08/12/2026 14:41 UTC | evento schedule | ultimo kernel compilato 5646ff2f4a18 ===
+=== robot | 09/12/2026 17:02 UTC | evento schedule | ultimo kernel compilato 5646ff2f4a18 ===
 ultima LineageOS pubblicata: 2026-12-07, kernel 5646ff2f4a18 (dal manifesto della versione)
 questo kernel è già stato compilato
 compila: false

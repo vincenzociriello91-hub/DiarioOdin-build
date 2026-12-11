@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.2.6
+- Pulizia automatica della sola cache delle app: una volta al giorno a schermo spento, o subito se restano meno di 10 GB. Rapporto pulizia_cache con lo spazio prima e dopo.
+
 ## 0.2.5
 - Aggiornamento automatico verificato: controlla che l'installazione sia partita, ritenta, e manda l'esito nei rapporti.
 - Controllo di salute ogni 30 minuti: allarme nei rapporti se batteria bassa, batteria calda o poco spazio; riepilogo ogni 6 ore.

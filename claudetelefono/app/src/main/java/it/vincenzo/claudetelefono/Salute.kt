@@ -10,6 +10,8 @@ object Salute {
     private var ultimoControllo = 0L
     private var ultimoRiepilogo = 0L
     private val ultimoAllarme = HashMap<String, Long>()
+    private var ultimaPulizia = 0L
+    private const val PULIZIA_MS = 24 * 60 * 60 * 1000L
 
     private const val SCRIPT =
         "dumpsys battery | grep -E 'level|temperature|AC powered|USB powered|Wireless powered'; df -k /data | tail -1"
@@ -34,9 +36,24 @@ object Salute {
             ultimoAllarme[chiave] = ora
             Rapporti.invia(ctx, "allarme_salute", "$p\n$testo")
         }
+        pulisciCache(ctx, adb, ora, libero)
         if (ora - ultimoRiepilogo >= RIEPILOGO_MS) {
             ultimoRiepilogo = ora
             Rapporti.invia(ctx, "salute", "batteria=$livello% carica=$inCarica temp=${temp?.div(10.0)}C libero_kb=$libero")
         }
+    }
+
+    // Pulizia automatica: SOLO la cache delle app (le app la ricreano), mai dati, foto o impostazioni.
+    // Parte a schermo spento se e' passato un giorno dall'ultima volta, oppure subito se lo spazio libero e' sotto 10 GB.
+    private fun pulisciCache(ctx: Context, adb: AdbManager, ora: Long, liberoPrima: Long?) {
+        val poco = liberoPrima != null && liberoPrima < 10_000_000
+        val scaduta = ora - ultimaPulizia >= PULIZIA_MS
+        if (!poco && !scaduta) return
+        val schermoSpento = !adb.esegui("dumpsys power | grep -m1 mWakefulness=", 10).second.contains("Awake")
+        if (!poco && !schermoSpento) return
+        ultimaPulizia = ora
+        val dopo = adb.esegui("pm trim-caches 60G; df -k /data | tail -1", 120).second
+        val libero = dopo.lines().lastOrNull { it.contains("/dev/") }?.trim()?.split(Regex("\\s+"))?.getOrNull(3)?.toLongOrNull()
+        Rapporti.invia(ctx, "pulizia_cache", "motivo=${if (poco) "poco spazio" else "giornaliera"} libero_prima_kb=$liberoPrima libero_dopo_kb=$libero")
     }
 }

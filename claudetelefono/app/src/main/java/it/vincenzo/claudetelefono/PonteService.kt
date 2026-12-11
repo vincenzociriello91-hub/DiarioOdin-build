@@ -144,7 +144,8 @@ class PonteService : Service() {
             return
         }
         val (uscita, testo) = try {
-            if (!adb.isConnected && !adb.collegaLocale()) Pair(127, "ADB non collegato sul telefono (riprovo in background): ripeti tra poco")
+            if (lavoro.script.startsWith("@volume ")) Azioni.volume(this, lavoro.script.removePrefix("@volume "))
+            else if (!adb.isConnected && !adb.collegaLocale()) Pair(127, "ADB non collegato sul telefono (riprovo in background): ripeti tra poco")
             else if (lavoro.script.startsWith("@aggiorna ")) Aggiornamento.esegui(this, adb, lavoro.script.removePrefix("@aggiorna ").trim())
             else adb.esegui(lavoro.script, Config.COMANDO_MAX_SECONDI)
         } catch (e: Throwable) {

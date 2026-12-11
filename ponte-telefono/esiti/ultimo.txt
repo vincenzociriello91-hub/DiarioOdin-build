@@ -1,4 +1,4 @@
-data: 2026-12-11 10:51 UTC
+data: 2026-12-11 13:14 UTC
 esito: success
 indirizzo: https://telefono-ponte.vincenzociriello91.workers.dev
 --- ultime righe
@@ -6,15 +6,15 @@ npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMExcep
 
  ⛅️ wrangler 4.173.1
 ────────────────────
-Total Upload: 13.32 KiB / gzip: 4.40 KiB
+Total Upload: 13.71 KiB / gzip: 4.52 KiB
 Your Worker has access to the following bindings:
 Binding                                                        Resource                  
 env.PONTE (Ponte)                                              Durable Object            
 env.HASH_MCP ("b61a3b11027bb1e4a32a97a8e0e846f6b1fd1...")      Environment Variable      
 
-Uploaded telefono-ponte (0.98 sec)
-Deployed telefono-ponte triggers (0.46 sec)
+Uploaded telefono-ponte (1.64 sec)
+Deployed telefono-ponte triggers (0.72 sec)
   https://telefono-ponte.vincenzociriello91.workers.dev
-Current Version ID: 9a543040-6807-4b13-b805-358341ab4ec3
+Current Version ID: 3e9c1a94-9669-4492-bc7c-dd17ff79807c
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md

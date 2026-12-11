@@ -1,5 +1,5 @@
-data: 2026-12-11T13:56:15Z
-commit: 0cc0c1a7885ea120a5cbc16653ca18358b860bdb
+data: 2026-12-11T14:00:25Z
+commit: 0033f9fb9db4954ad97c1f488f4b9c839d72cb4e
 esito: success
 --- ultime 150 righe del log
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -24,24 +24,24 @@ Daemon will be stopped at the end of the build
 > Task :app:javaPreCompileRelease
 > Task :app:javaPreCompileReleaseUnitTest
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseNativeLibs
-> Task :app:desugarReleaseFileDependencies
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseNativeLibs
 > Task :app:checkReleaseDuplicateClasses
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:mergeReleaseStartupProfile
 > Task :app:extractReleaseNativeSymbolTables
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:processReleaseResources
 > Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
-> Task :app:processReleaseResources
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
 > Task :app:optimizeReleaseResources
@@ -60,8 +60,8 @@ w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/PonteService.kt:58:42 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
 
 > Task :app:compileReleaseJavaWithJavac
-> Task :app:bundleReleaseClassesToRuntimeJar
 > Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
 > Task :app:processReleaseJavaRes
 > Task :app:compileReleaseUnitTestKotlin
 > Task :app:dexBuilderRelease
@@ -75,7 +75,7 @@ w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796997355658.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796997590546.json
 
-BUILD SUCCESSFUL in 23s
+BUILD SUCCESSFUL in 38s
 51 actionable tasks: 51 executed

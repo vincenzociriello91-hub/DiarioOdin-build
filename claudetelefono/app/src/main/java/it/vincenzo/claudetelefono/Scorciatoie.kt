@@ -26,6 +26,7 @@ object Scorciatoie {
             val testo = try { esegui(app, id) } catch (e: Throwable) { "Errore: ${e.message}" }
             Handler(Looper.getMainLooper()).post { Toast.makeText(app, testo, Toast.LENGTH_LONG).show() }
             Rapporti.invia(app, "scorciatoia", "azione=$id\n$testo")
+            WidgetScorciatoie.aggiorna(app)
         }.start()
     }
 

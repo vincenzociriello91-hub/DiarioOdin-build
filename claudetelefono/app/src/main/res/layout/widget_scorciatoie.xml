@@ -4,21 +4,21 @@
     android:orientation="horizontal" android:padding="2dp"
     android:background="@drawable/widget_sfondo">
     <LinearLayout android:id="@+id/w_pulisci" android:layout_width="0dp" android:layout_height="match_parent"
-        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_pulisci" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Pulisci" android:textColor="#FFFFFF" android:textSize="11sp" />
+        android:layout_weight="1" android:layout_margin="2dp" android:orientation="vertical" android:gravity="center">
+        <ImageView android:id="@+id/i_pulisci" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_pulisci" />
+        <TextView android:id="@+id/t_pulisci" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="pulisci" android:textColor="#FFFFFF" android:textSize="11sp" android:maxLines="1" />
     </LinearLayout>
     <LinearLayout android:id="@+id/w_risparmio" android:layout_width="0dp" android:layout_height="match_parent"
-        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_risparmio" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Risparmio" android:textColor="#FFFFFF" android:textSize="11sp" />
+        android:layout_weight="1" android:layout_margin="2dp" android:orientation="vertical" android:gravity="center">
+        <ImageView android:id="@+id/i_risparmio" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_risparmio" />
+        <TextView android:id="@+id/t_risparmio" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="risparmio" android:textColor="#FFFFFF" android:textSize="11sp" android:maxLines="1" />
     </LinearLayout>
     <LinearLayout android:id="@+id/w_suoneria" android:layout_width="0dp" android:layout_height="match_parent"
-        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_suoneria" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Suoneria" android:textColor="#FFFFFF" android:textSize="11sp" />
+        android:layout_weight="1" android:layout_margin="2dp" android:orientation="vertical" android:gravity="center">
+        <ImageView android:id="@+id/i_suoneria" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_volume" />
+        <TextView android:id="@+id/t_suoneria" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="suoneria" android:textColor="#FFFFFF" android:textSize="11sp" android:maxLines="1" />
     </LinearLayout>
 </LinearLayout>

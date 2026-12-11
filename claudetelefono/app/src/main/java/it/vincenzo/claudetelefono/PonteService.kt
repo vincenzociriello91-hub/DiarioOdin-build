@@ -10,6 +10,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.media.AudioManager
+import android.provider.Settings
 import android.os.IBinder
 
 // Servizio in primo piano: tiene la connessione ADB locale e ascolta i comandi del ponte Cloudflare.
@@ -30,6 +32,20 @@ class PonteService : Service() {
                 Rapporti.inviaSubito(c, "spegnimento_telefono", "azione=${i.action}")
             }
         }, android.content.IntentFilter(Intent.ACTION_SHUTDOWN).apply { addAction(Intent.ACTION_REBOOT) }, Context.RECEIVER_EXPORTED)
+        osservaPerWidget()
+    }
+
+    // il widget segue lo stato reale: risparmio, suoneria, schermo acceso (RAM libera)
+    private fun osservaPerWidget() {
+        val ridisegna = { WidgetScorciatoie.aggiorna(applicationContext) }
+        contentResolver.registerContentObserver(Settings.Global.getUriFor("low_power"), false,
+            object : android.database.ContentObserver(android.os.Handler(mainLooper)) {
+                override fun onChange(selfChange: Boolean) = ridisegna()
+            })
+        registerReceiver(object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) = ridisegna()
+        }, android.content.IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION).apply { addAction(Intent.ACTION_SCREEN_ON) },
+            Context.RECEIVER_NOT_EXPORTED)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

@@ -1,5 +1,10 @@
 # Claude Telefono - novità
 
+## 0.1.1
+- Schermata rifatta in stile Pixel (colori di sistema, schede, tema chiaro e scuro).
+- Corretta la parte alta tagliata: ora rispetta le barre di sistema.
+- Nuova icona (telefono con scintilla), anche tematica.
+
 ## 0.1.0 (Fase 1, app minima di prova)
 - Collegamento ADB integrato (senza root, senza Shizuku): associazione con il codice a 6 cifre del Debug Wi-Fi, poi ADB su TCP 5555 sul telefono stesso.
 - Servizio in primo piano che ascolta i comandi dal ponte Cloudflare (telefono-ponte) e rimanda l'esito.

@@ -81,6 +81,14 @@ export class Ponte {
       const fine = Date.now() + ATTESA_TEL;
       while (true) {
         const l = await this.lavori();
+        // comandi "preso" da piu' di 5 minuti: l'app si e' riavviata o e' caduta, chiudili come scaduti
+        let scaduti = false;
+        for (const x of l) {
+          if (x.stato === "preso" && Date.now() - (x.preso || x.creato) > 300000) {
+            x.stato = "fatto"; x.uscita = "124"; x.testo = "scaduto: il telefono non ha risposto entro 5 minuti"; x.finito = Date.now(); scaduti = true;
+          }
+        }
+        if (scaduti) await this.salva(l);
         const j = l.find((x) => x.stato === "coda");
         if (j) {
           j.stato = "preso"; j.preso = Date.now();

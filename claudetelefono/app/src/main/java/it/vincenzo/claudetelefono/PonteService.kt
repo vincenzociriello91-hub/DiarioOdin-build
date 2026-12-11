@@ -91,11 +91,17 @@ class PonteService : Service() {
                 // ADB giu': riprova in background ma continua a parlare col ponte (dati mobili).
                 if (!adb.isConnected && !adb.collegaLocale()) {
                     collegato = false
-                    riattivaDebug()
+                    DebugAdb.riattiva(this)
                     val w = adb.collegaWifi(this)
+                    adbGiuDa = if (adbGiuDa == 0L) System.currentTimeMillis() else adbGiuDa
+                    if (System.currentTimeMillis() - adbGiuDa > 10 * 60 * 1000L && System.currentTimeMillis() - ultimoAvvisoAdb > 3 * 60 * 60 * 1000L) {
+                        ultimoAvvisoAdb = System.currentTimeMillis()
+                        Rapporti.invia(this, "adb_giu", "ADB non collegato da oltre 10 minuti; wifi=$w")
+                        Salute.avvisa(this, "Claude Telefono: ADB giu'", "Non riesco a collegarmi all'ADB da piu' di 10 minuti. Serve un Wi-Fi (debug wireless) oppure il cavo.")
+                    }
                     if (w == 1) { collegato = true; stato("Collegato, in ascolto") }
                     else stato(if (w == -1) "Serve il pairing (Opzioni sviluppatore)" else "ADB giu': riprovo")
-                } else if (!collegato) { collegato = true; stato("Collegato, in ascolto") }
+                } else { adbGiuDa = 0L; if (!collegato) { collegato = true; stato("Collegato, in ascolto") } }
                 val lavoro = Ponte.prossimo(this)
                 fallimenti = 0
                 if (statoCorrente.startsWith("Errore")) stato("Collegato, in ascolto")
@@ -123,15 +129,6 @@ class PonteService : Service() {
         } catch (_: Throwable) {}
     }
 
-    // Riaccende il debug USB/Wi-Fi dopo un riavvio (serve WRITE_SECURE_SETTINGS, concesso via ADB).
-    private fun riattivaDebug() {
-        try {
-            val r = contentResolver
-            android.provider.Settings.Global.putInt(r, android.provider.Settings.Global.ADB_ENABLED, 1)
-            android.provider.Settings.Global.putInt(r, "adb_wifi_enabled", 1)
-        } catch (_: Throwable) {}
-    }
-
     private fun eseguiLavoro(adb: AdbManager, lavoro: Ponte.Lavoro) {
         val inizio = System.currentTimeMillis()
         // Seconda barriera: anche se il ponte lo lascia passare, un comando irreversibile parte solo con la conferma.
@@ -147,6 +144,8 @@ class PonteService : Service() {
         } catch (e: Throwable) {
             Pair(125, "errore: ${e.message}")
         }
+        // Comando scaduto: lo stream ADB puo' essere bloccato, si chiude cosi' il giro dopo si ricollega da zero.
+        if (uscita == 124) try { adb.disconnect() } catch (_: Throwable) {}
         Ponte.esito(this, lavoro.id, uscita, testo)
         val ms = System.currentTimeMillis() - inizio
         Rapporti.invia(
@@ -159,6 +158,8 @@ class PonteService : Service() {
         const val CANALE = "ponte"
         const val CHIAVE_CODICE = "codice"
         @Volatile var statoCorrente: String = "fermo"
+        @Volatile private var adbGiuDa = 0L
+        @Volatile private var ultimoAvvisoAdb = 0L
 
         fun avvia(ctx: Context) {
             ctx.startForegroundService(Intent(ctx, PonteService::class.java))

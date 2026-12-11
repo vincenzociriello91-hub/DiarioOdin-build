@@ -19,3 +19,14 @@ object Sicurezza {
 
     fun irreversibile(comando: String) = IRREVERSIBILI.containsMatchIn(comando)
 }
+
+// Riaccende il debug USB e Wi-Fi (dopo un riavvio Android li spegne). Serve WRITE_SECURE_SETTINGS, concesso una volta via ADB.
+object DebugAdb {
+    fun riattiva(ctx: android.content.Context) {
+        try {
+            val r = ctx.contentResolver
+            android.provider.Settings.Global.putInt(r, android.provider.Settings.Global.ADB_ENABLED, 1)
+            android.provider.Settings.Global.putInt(r, "adb_wifi_enabled", 1)
+        } catch (_: Throwable) {}
+    }
+}

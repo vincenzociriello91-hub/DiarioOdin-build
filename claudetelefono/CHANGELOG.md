@@ -1,5 +1,14 @@
 # Claude Telefono - novità
 
+## 0.2.8
+- Robustezza: se un comando scade l'ADB viene richiuso e ricollegato da zero; se l'ADB resta giù oltre 10 minuti arriva un avviso sul telefono e il rapporto adb_giu.
+- Controllo salute più solido: se l'ADB non risponde si ricollega, nessun blocco.
+- Notifica sul telefono per batteria bassa/calda e poco spazio (una per tipo ogni 3 ore).
+- Riepilogo giornaliero (riepilogo_giornaliero): andamento batteria e spazio, app più pesanti per batteria e spazio, eventi, proposte di impostazioni (solo proposte, non applicate).
+- Manutenzione: a schermo spento chiude (force-stop) le app utente con CPU alta per due controlli di fila; mai app di sistema, di pagamento o banche.
+- Schermata principale: scheda "Telefono" con ultimo controllo, spazio e ultima azione.
+- Prove automatiche per analisi della salute, soglie e filtro delle app protette.
+
 ## 0.2.7
 - Rapporto spegnimento_telefono quando il telefono si spegne o si riavvia.
 

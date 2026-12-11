@@ -31,6 +31,7 @@ object Rapporti {
 
     // Mette in coda e prova a spedire tutto. Da chiamare fuori dal thread principale (se no parte un thread).
     fun invia(ctx: Context, evento: String, dettagli: String) {
+        Salute.conta(ctx, evento)
         val testo = crea(ctx, evento, dettagli)
         synchronized(lock) {
             try {

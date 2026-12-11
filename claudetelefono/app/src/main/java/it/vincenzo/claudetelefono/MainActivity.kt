@@ -35,6 +35,7 @@ class MainActivity : Activity() {
     private lateinit var cPonte: TextView
     private lateinit var cAdb: TextView
     private lateinit var cAssoc: TextView
+    private lateinit var cCruscotto: TextView
 
     private val sfondo get() = if (scuro) 0xFF121316.toInt() else 0xFFF8F9FC.toInt()
     private val scheda get() = if (scuro) 0xFF1E2024.toInt() else 0xFFFFFFFF.toInt()
@@ -87,6 +88,13 @@ class MainActivity : Activity() {
         cAdb = riga(st, "ADB sul telefono")
         cAssoc = riga(st, "Ultima associazione")
         box.addView(st, margine())
+
+        // scheda cruscotto: salute e ultime azioni di manutenzione
+        val cr = scheda()
+        cr.addView(titolo("Telefono"))
+        cCruscotto = TextView(this).apply { textSize = 15f; setTextColor(testo) }
+        cr.addView(cCruscotto)
+        box.addView(cr, margine())
 
         // scheda passi
         val pa = scheda()
@@ -178,6 +186,7 @@ class MainActivity : Activity() {
         cPonte.text = if (Ponte.token(this) != null) "registrato" else "non registrato"
         cAdb.text = if (adb) "collegato" else "non collegato"
         cAssoc.text = Associazione.ultimoEsito
+        cCruscotto.text = Salute.cruscotto(this)
     }
 
     override fun onResume() { super.onResume(); ui.post(giro) }

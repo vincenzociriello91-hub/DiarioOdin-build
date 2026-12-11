@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.2.9
+- Comandi più rapidi: ogni comando gira in un filo suo e la manutenzione (pulizia cache, riepilogo) non blocca più i comandi in arrivo.
+
 ## 0.2.8
 - Robustezza: se un comando scade l'ADB viene richiuso e ricollegato da zero; se l'ADB resta giù oltre 10 minuti arriva un avviso sul telefono e il rapporto adb_giu.
 - Controllo salute più solido: se l'ADB non risponde si ricollega, nessun blocco.

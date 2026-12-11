@@ -105,9 +105,9 @@ class PonteService : Service() {
                 val lavoro = Ponte.prossimo(this)
                 fallimenti = 0
                 if (statoCorrente.startsWith("Errore")) stato("Collegato, in ascolto")
-                if (lavoro == null) { if (adb.isConnected) { riferisciAggiornamento(adb); Salute.seDovuto(this, adb) }; continue }
-                eseguiLavoro(adb, lavoro)
-                Salute.seDovuto(this, adb)
+                if (lavoro == null) { if (adb.isConnected) { riferisciAggiornamento(adb); manutenzione(adb) }; continue }
+                // Ogni comando va in un filo suo: il ciclo torna subito ad ascoltare e un comando lungo non ritarda gli altri.
+                comandi.execute { eseguiLavoro(adb, lavoro); manutenzione(adb) }
             } catch (e: InterruptedException) {
                 break
             } catch (e: Throwable) {
@@ -117,6 +117,12 @@ class PonteService : Service() {
                 try { Thread.sleep(minOf(60000L, 3000L * fallimenti)) } catch (_: InterruptedException) { break }
             }
         }
+    }
+
+    // La manutenzione (a volte lunga: pulizia cache, riepilogo) gira in un filo suo e mai due insieme, cosi' non fa aspettare i comandi.
+    private fun manutenzione(adb: AdbManager) {
+        if (!inManutenzione.compareAndSet(false, true)) return
+        Thread { try { Salute.seDovuto(this, adb) } catch (_: Throwable) {} finally { inManutenzione.set(false) } }.start()
     }
 
     // Dopo un aggiornamento automatico manda l'esito scritto dalla shell staccata (poi lo cancella).
@@ -158,6 +164,8 @@ class PonteService : Service() {
         const val CANALE = "ponte"
         const val CHIAVE_CODICE = "codice"
         @Volatile var statoCorrente: String = "fermo"
+        private val comandi = java.util.concurrent.Executors.newCachedThreadPool { r -> Thread(r).apply { isDaemon = true } }
+        private val inManutenzione = java.util.concurrent.atomic.AtomicBoolean(false)
         @Volatile private var adbGiuDa = 0L
         @Volatile private var ultimoAvvisoAdb = 0L
 

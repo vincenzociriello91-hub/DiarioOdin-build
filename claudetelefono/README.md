@@ -15,3 +15,5 @@ App Android (Pixel 8 Pro) che permette a Claude di aiutare Vincenzo sul telefono
 
 ## Compilazione
 Workflow `.github/workflows/app-claudetelefono.yml`: prove, APK firmato, release `telefono-v<versionCode>`, esito in `claudetelefono/esiti/ultimo.txt`.
+
+Vedi RICETTE.md per i comandi collaudati.

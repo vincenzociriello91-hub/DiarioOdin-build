@@ -96,6 +96,12 @@ class MainActivity : Activity() {
         cr.addView(cCruscotto)
         box.addView(cr, margine())
 
+        // scheda scorciatoie: metti un pulsante sulla schermata home (Android chiede conferma)
+        val sc = scheda()
+        sc.addView(titolo("Scorciatoie"))
+        Scorciatoie.ELENCO.forEach { a -> sc.addView(passo("Aggiungi: ${a.etichetta}", false) { aggiungiScorciatoia(a) }) }
+        box.addView(sc, margine())
+
         // scheda passi
         val pa = scheda()
         pa.addView(titolo("Prima configurazione"))
@@ -178,6 +184,15 @@ class MainActivity : Activity() {
         minHeight = dp(52)
         setOnClickListener { az() }
         layoutParams = margine(10)
+    }
+
+    private fun aggiungiScorciatoia(a: Scorciatoie.Azione) {
+        val sm = getSystemService(android.content.pm.ShortcutManager::class.java)
+        if (!sm.isRequestPinShortcutSupported) return
+        val i = Intent(this, AzioneActivity::class.java).setAction(Intent.ACTION_VIEW).putExtra("azione", a.id)
+        val info = android.content.pm.ShortcutInfo.Builder(this, "pin_" + a.id)
+            .setShortLabel(a.etichetta).setIcon(android.graphics.drawable.Icon.createWithResource(this, a.icona)).setIntent(i).build()
+        sm.requestPinShortcut(info, null)
     }
 
     private fun aggiorna() {

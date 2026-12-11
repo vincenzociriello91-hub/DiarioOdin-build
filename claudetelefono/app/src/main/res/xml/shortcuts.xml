@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="pulisci" android:enabled="true" android:icon="@drawable/ic_pulisci" android:shortcutShortLabel="@string/s_pulisci" android:shortcutLongLabel="@string/s_pulisci">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="it.vincenzo.claudetelefono" android:targetClass="it.vincenzo.claudetelefono.AzioneActivity">
+            <extra android:name="azione" android:value="pulisci" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="risparmio_on" android:enabled="true" android:icon="@drawable/ic_risparmio" android:shortcutShortLabel="@string/s_risparmio_on" android:shortcutLongLabel="@string/s_risparmio_on">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="it.vincenzo.claudetelefono" android:targetClass="it.vincenzo.claudetelefono.AzioneActivity">
+            <extra android:name="azione" android:value="risparmio_on" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="risparmio_off" android:enabled="true" android:icon="@drawable/ic_risparmio" android:shortcutShortLabel="@string/s_risparmio_off" android:shortcutLongLabel="@string/s_risparmio_off">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="it.vincenzo.claudetelefono" android:targetClass="it.vincenzo.claudetelefono.AzioneActivity">
+            <extra android:name="azione" android:value="risparmio_off" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="salute" android:enabled="true" android:icon="@drawable/ic_salute" android:shortcutShortLabel="@string/s_salute" android:shortcutLongLabel="@string/s_salute">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="it.vincenzo.claudetelefono" android:targetClass="it.vincenzo.claudetelefono.AzioneActivity">
+            <extra android:name="azione" android:value="salute" />
+        </intent>
+    </shortcut>
+</shortcuts>

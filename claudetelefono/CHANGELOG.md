@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.1
+- Scorciatoie: tenendo premuta l'icona dell'app compaiono 4 azioni (Pulisci telefono, Risparmio energetico ON/OFF, Stato telefono); dalla schermata dell'app si possono aggiungere come pulsanti sulla home. Ogni tocco esegue l'azione, mostra un messaggio breve e manda un rapporto "scorciatoia".
+
 ## 0.3.0
 - Comando @volume: imposta il volume esatto subito, senza tasti (es. `@volume 8`, `@volume 20%`, `@volume -20%`, `@volume suoneria 50%`).
 

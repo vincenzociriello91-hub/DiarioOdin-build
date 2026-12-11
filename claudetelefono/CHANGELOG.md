@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.2.7
+- Rapporto spegnimento_telefono quando il telefono si spegne o si riavvia.
+
 ## 0.2.6
 - Pulizia automatica della sola cache delle app: una volta al giorno a schermo spento, o subito se restano meno di 10 GB. Rapporto pulizia_cache con lo spazio prima e dopo.
 

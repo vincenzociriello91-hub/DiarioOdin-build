@@ -24,6 +24,12 @@ class PonteService : Service() {
     override fun onCreate() {
         super.onCreate()
         Rapporti.installaGestoreCrash(this)
+        // Spegnimento e riavvio del telefono: ultimo rapporto prima che il sistema si fermi (in coda se manca la rete).
+        registerReceiver(object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
+                Rapporti.inviaSubito(c, "spegnimento_telefono", "azione=${i.action}")
+            }
+        }, android.content.IntentFilter(Intent.ACTION_SHUTDOWN).apply { addAction(Intent.ACTION_REBOOT) }, Context.RECEIVER_EXPORTED)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

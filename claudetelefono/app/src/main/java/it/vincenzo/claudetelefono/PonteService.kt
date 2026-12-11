@@ -91,6 +91,7 @@ class PonteService : Service() {
                 } else if (!collegato) { collegato = true; stato("Collegato, in ascolto") }
                 val lavoro = Ponte.prossimo(this)
                 fallimenti = 0
+                if (statoCorrente.startsWith("Errore")) stato("Collegato, in ascolto")
                 if (lavoro == null) continue
                 eseguiLavoro(adb, lavoro)
             } catch (e: InterruptedException) {

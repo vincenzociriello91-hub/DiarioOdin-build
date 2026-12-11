@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.2.4
+- Lo stato "Errore ponte" sparisce da solo appena il collegamento torna normale.
+
 ## 0.2.3
 - Resta in contatto col ponte anche se l'ADB cade (funziona con soli dati mobili).
 - Riaccende da solo debug USB/Wi-Fi dopo un riavvio (permesso WRITE_SECURE_SETTINGS).

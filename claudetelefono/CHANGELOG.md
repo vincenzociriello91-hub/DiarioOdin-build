@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.0
+- Comando @volume: imposta il volume esatto subito, senza tasti (es. `@volume 8`, `@volume 20%`, `@volume -20%`, `@volume suoneria 50%`).
+
 ## 0.2.9
 - Comandi più rapidi: ogni comando gira in un filo suo e la manutenzione (pulizia cache, riepilogo) non blocca più i comandi in arrivo.
 

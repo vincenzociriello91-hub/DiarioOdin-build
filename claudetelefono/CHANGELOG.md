@@ -1,5 +1,10 @@
 # Claude Telefono - novità
 
+## 0.3.3
+- Widget più piccolo (3 pulsanti, una riga): Pulisci, Risparmio energetico (un solo pulsante: acceso/spento) e Suoneria (suoneria/solo vibrazione).
+- Pulisci ora libera anche la RAM (chiude le app in secondo piano) oltre alla cache, e dice quanto ha liberato.
+- Risparmio e Suoneria sono istantanei: non passano più dall'ADB.
+
 ## 0.3.2
 - Widget per la schermata home: un riquadro con 4 pulsanti (Pulisci, Risparmio ON, Risparmio OFF, Stato). Si aggiunge dal pulsante "Aggiungi il widget" nell'app (Android chiede conferma) oppure dal menu widget della home. Ogni tocco esegue l'azione e manda un rapporto.
 

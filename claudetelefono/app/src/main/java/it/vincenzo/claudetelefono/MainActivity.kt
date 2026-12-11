@@ -99,7 +99,7 @@ class MainActivity : Activity() {
         // scheda scorciatoie: metti un pulsante sulla schermata home (Android chiede conferma)
         val sc = scheda()
         sc.addView(titolo("Widget e scorciatoie"))
-        sc.addView(passo("Aggiungi il widget (4 pulsanti)", true) { WidgetScorciatoie.chiediAggiunta(this) })
+        sc.addView(passo("Aggiungi il widget (3 pulsanti)", true) { WidgetScorciatoie.chiediAggiunta(this) })
         Scorciatoie.ELENCO.forEach { a -> sc.addView(passo("Aggiungi: ${a.etichetta}", false) { aggiungiScorciatoia(a) }) }
         box.addView(sc, margine())
 

@@ -8,12 +8,11 @@ import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
 
-// Widget della home: 4 pulsanti, ognuno lancia AzioneActivity con l'azione fissa di Scorciatoie.ELENCO.
+// Widget della home: 3 pulsanti, ognuno lancia AzioneActivity con l'azione fissa di Scorciatoie.ELENCO.
 class WidgetScorciatoie : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) {
         val v = RemoteViews(ctx.packageName, R.layout.widget_scorciatoie)
-        mapOf(R.id.w_pulisci to "pulisci", R.id.w_on to "risparmio_on",
-              R.id.w_off to "risparmio_off", R.id.w_salute to "salute").forEach { (vista, azione) ->
+        mapOf(R.id.w_pulisci to "pulisci", R.id.w_risparmio to "risparmio", R.id.w_suoneria to "suoneria").forEach { (vista, azione) ->
             val i = Intent(ctx, AzioneActivity::class.java).putExtra("azione", azione)
                 .setAction("it.vincenzo.claudetelefono.W_$azione")
             v.setOnClickPendingIntent(vista,

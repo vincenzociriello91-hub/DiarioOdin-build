@@ -1,0 +1,89 @@
+name: ClaudeTelefono
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'claudetelefono/**'
+      - '!claudetelefono/esiti/**'
+      - '.github/workflows/app-claudetelefono.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claudetelefono
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: claudetelefono
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Chiave di firma (controllo impronta)
+        run: |
+          set -e
+          ATTESO=e271d23b4d9a0e1b4bdd6a1ffcffe553ba2444b07f166db2ec2b839d53ea6fc7
+          ATTUALE=$(tr -d '\n\r ' < keystore.b64 | sha256sum | cut -d' ' -f1)
+          [ "$ATTESO" = "$ATTUALE" ] || { echo "impronta keystore diversa: $ATTUALE"; exit 1; }
+          base64 -d keystore.b64 > "$RUNNER_TEMP/claudetelefono.p12"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/claudetelefono.p12" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Prove e compilazione
+        id: build
+        continue-on-error: true
+        run: |
+          set +e
+          gradle --no-daemon --stacktrace testReleaseUnitTest assembleRelease > "$RUNNER_TEMP/build.log" 2>&1
+          echo "uscita=$?" >> "$GITHUB_OUTPUT"
+          true
+
+      - name: Scrivi esito (leggibile da Claude)
+        run: |
+          mkdir -p esiti
+          {
+            echo "data: $(date -u +%FT%TZ)"
+            echo "commit: $GITHUB_SHA"
+            echo "esito: $([ '${{ steps.build.outputs.uscita }}' = 0 ] && echo success || echo FALLITO)"
+            echo "--- ultime 150 righe del log"
+            tail -n 150 "$RUNNER_TEMP/build.log"
+          } > esiti/ultimo.txt
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add esiti/ultimo.txt
+          git commit -m "ClaudeTelefono: esito compilazione" || true
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true
+
+      - name: Fallisci se la build e' fallita
+        if: steps.build.outputs.uscita != '0'
+        run: exit 1
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          CODICE=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
+          NOME=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          TAG="telefono-v$CODICE"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ClaudeTelefono.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$RUNNER_TEMP/ClaudeTelefono.apk" --clobber
+          else
+            gh release create "$TAG" "$RUNNER_TEMP/ClaudeTelefono.apk" --title "Claude Telefono $NOME" --notes-file CHANGELOG.md
+          fi

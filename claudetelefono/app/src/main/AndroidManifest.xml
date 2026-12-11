@@ -18,7 +18,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="Claude Telefono"
-        android:theme="@android:style/Theme.DeviceDefault.DayNight.NoActionBar"
+        android:theme="@style/Tema"
         android:usesCleartextTraffic="false">
 
         <activity

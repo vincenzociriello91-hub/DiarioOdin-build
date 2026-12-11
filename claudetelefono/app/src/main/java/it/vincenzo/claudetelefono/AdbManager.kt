@@ -136,7 +136,13 @@ class AdbManager private constructor(ctx: Context) : AbsAdbConnectionManager() {
                     while (true) {
                         val n = r.read(buf)
                         if (n < 0) break
-                        synchronized(out) { if (out.length < 60000) out.append(buf, 0, n) }
+                        var fine = false
+                        synchronized(out) {
+                            if (out.length < 60000) out.append(buf, 0, n)
+                            // il flusso non sempre si chiude: ci si ferma al marcatore di fine (altrimenti 120 s di attesa)
+                            fine = FINE.containsMatchIn(out.takeLast(48))
+                        }
+                        if (fine) break
                     }
                 }
             } catch (_: Throwable) {
@@ -156,7 +162,17 @@ class AdbManager private constructor(ctx: Context) : AbsAdbConnectionManager() {
         return Pair(uscita, testo)
     }
 
+    // Copia un file sul telefono (cartella condivisa con la shell) attraverso il flusso ADB.
+    fun caricaFile(file: File, destinazione: String) {
+        val s = openStream("shell:cat > $destinazione")
+        val o = s.openOutputStream()
+        file.inputStream().use { it.copyTo(o, 16384) }
+        o.flush()
+        s.close()
+    }
+
     companion object {
+        private val FINE = Regex("__USCITA=\\d+\\r?\\n$")
         @Volatile private var istanza: AdbManager? = null
         fun get(ctx: Context): AdbManager = istanza ?: synchronized(this) {
             istanza ?: AdbManager(ctx.applicationContext).also { istanza = it }

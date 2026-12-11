@@ -1,5 +1,11 @@
 # Claude Telefono - novità
 
+## 0.2.0
+- Aggiornamento automatico: Claude scarica e installa la nuova versione da solo (comando @aggiorna), senza tocchi tuoi.
+- Corretta l'attesa di 120 secondi su alcuni comandi.
+- Notifica del servizio ridotta al minimo; il pulsante "Inserisci codice" compare solo se il telefono non è associato.
+- Il servizio riparte da solo dopo un aggiornamento.
+
 ## 0.1.1
 - Schermata rifatta in stile Pixel (colori di sistema, schede, tema chiaro e scuro).
 - Corretta la parte alta tagliata: ora rispetta le barre di sistema.

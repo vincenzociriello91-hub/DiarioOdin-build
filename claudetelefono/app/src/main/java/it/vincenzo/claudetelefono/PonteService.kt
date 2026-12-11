@@ -15,6 +15,7 @@ import android.os.IBinder
 // Servizio in primo piano: tiene la connessione ADB locale e ascolta i comandi del ponte Cloudflare.
 class PonteService : Service() {
     @Volatile private var attivo = false
+    @Volatile private var collegato = false
     private var filo: Thread? = null
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -41,7 +42,9 @@ class PonteService : Service() {
 
     private fun avviaInPrimoPiano(testo: String) {
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CANALE, "Claude Telefono", NotificationManager.IMPORTANCE_LOW))
+        nm.deleteNotificationChannel("ponte")
+        // importanza minima: niente suono, niente icona nella barra di stato, scheda piccola in fondo alle notifiche
+        nm.createNotificationChannel(NotificationChannel(CANALE, "Claude Telefono (in ascolto)", NotificationManager.IMPORTANCE_MIN))
         val n = costruisciNotifica(testo)
         startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
     }
@@ -54,13 +57,14 @@ class PonteService : Service() {
         )
         val azione = Notification.Action.Builder(android.R.drawable.ic_menu_edit, "Inserisci codice", pi)
             .addRemoteInput(codice).build()
-        return Notification.Builder(this, CANALE)
+        val b = Notification.Builder(this, CANALE)
             .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
             .setContentTitle("Claude Telefono")
             .setContentText(testo)
             .setOngoing(true)
-            .addAction(azione)
-            .build()
+        // il pulsante serve solo finche' il telefono non e' associato
+        if (!collegato) b.addAction(azione)
+        return b.build()
     }
 
     private fun stato(testo: String) {
@@ -79,6 +83,7 @@ class PonteService : Service() {
         while (attivo) {
             try {
                 if (!adb.isConnected && !adb.collegaLocale()) {
+                    collegato = false
                     stato("ADB non collegato: serve il pairing o un Wi-Fi")
                     val w = adb.collegaWifi(this)
                     if (w != 1) {
@@ -87,7 +92,7 @@ class PonteService : Service() {
                         continue
                     }
                 }
-                stato("Collegato, in ascolto")
+                if (!collegato) { collegato = true; stato("Collegato, in ascolto") }
                 val lavoro = Ponte.prossimo(this)
                 fallimenti = 0
                 if (lavoro == null) continue
@@ -112,9 +117,10 @@ class PonteService : Service() {
             return
         }
         val (uscita, testo) = try {
-            adb.esegui(lavoro.script, Config.COMANDO_MAX_SECONDI)
+            if (lavoro.script.startsWith("@aggiorna ")) Aggiornamento.esegui(this, adb, lavoro.script.removePrefix("@aggiorna ").trim())
+            else adb.esegui(lavoro.script, Config.COMANDO_MAX_SECONDI)
         } catch (e: Throwable) {
-            Pair(125, "errore ADB: ${e.message}")
+            Pair(125, "errore: ${e.message}")
         }
         Ponte.esito(this, lavoro.id, uscita, testo)
         val ms = System.currentTimeMillis() - inizio

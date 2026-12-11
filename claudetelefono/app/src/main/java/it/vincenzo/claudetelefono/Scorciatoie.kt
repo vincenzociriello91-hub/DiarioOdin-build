@@ -1,6 +1,9 @@
 package it.vincenzo.claudetelefono
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
 import android.media.AudioManager
 import android.provider.Settings
 
@@ -16,6 +19,15 @@ object Scorciatoie {
         Azione("risparmio", "Risparmio energetico (acceso/spento)", R.drawable.ic_risparmio),
         Azione("suoneria", "Suoneria / vibrazione", R.drawable.ic_suoneria)
     )
+
+    // esegue in un thread, mostra il messaggio e manda il rapporto (usato da widget e scorciatoie)
+    fun lancia(app: Context, id: String?) {
+        Thread {
+            val testo = try { esegui(app, id) } catch (e: Throwable) { "Errore: ${e.message}" }
+            Handler(Looper.getMainLooper()).post { Toast.makeText(app, testo, Toast.LENGTH_LONG).show() }
+            Rapporti.invia(app, "scorciatoia", "azione=$id\n$testo")
+        }.start()
+    }
 
     fun esegui(ctx: Context, id: String?): String {
         if (ELENCO.none { it.id == id }) return "Azione sconosciuta"

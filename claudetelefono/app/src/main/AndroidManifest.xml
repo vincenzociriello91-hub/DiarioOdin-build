@@ -58,6 +58,11 @@
             </intent-filter>
         </receiver>
 
+        <!-- Esportato per i test da shell: esegue solo le azioni fisse e reversibili di Scorciatoie.ELENCO -->
+        <receiver
+            android:name=".AzioneReceiver"
+            android:exported="true" />
+
         <receiver
             android:name=".WidgetScorciatoie"
             android:exported="true">

@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.4
+- I pulsanti del widget ora usano un broadcast invece di una activity trasparente: la seconda pressione di fila a volte non partiva.
+
 ## 0.3.3
 - Widget più piccolo (3 pulsanti, una riga): Pulisci, Risparmio energetico (un solo pulsante: acceso/spento) e Suoneria (suoneria/solo vibrazione).
 - Pulisci ora libera anche la RAM (chiude le app in secondo piano) oltre alla cache, e dice quanto ha liberato.

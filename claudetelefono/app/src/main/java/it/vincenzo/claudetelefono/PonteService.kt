@@ -16,6 +16,7 @@ import android.os.IBinder
 class PonteService : Service() {
     @Volatile private var attivo = false
     @Volatile private var collegato = false
+    @Volatile private var esitoAggiornamentoLetto = false
     private var filo: Thread? = null
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -92,8 +93,9 @@ class PonteService : Service() {
                 val lavoro = Ponte.prossimo(this)
                 fallimenti = 0
                 if (statoCorrente.startsWith("Errore")) stato("Collegato, in ascolto")
-                if (lavoro == null) continue
+                if (lavoro == null) { if (adb.isConnected) { riferisciAggiornamento(adb); Salute.seDovuto(this, adb) }; continue }
                 eseguiLavoro(adb, lavoro)
+                Salute.seDovuto(this, adb)
             } catch (e: InterruptedException) {
                 break
             } catch (e: Throwable) {
@@ -103,6 +105,16 @@ class PonteService : Service() {
                 try { Thread.sleep(minOf(60000L, 3000L * fallimenti)) } catch (_: InterruptedException) { break }
             }
         }
+    }
+
+    // Dopo un aggiornamento automatico manda l'esito scritto dalla shell staccata (poi lo cancella).
+    private fun riferisciAggiornamento(adb: AdbManager) {
+        if (esitoAggiornamentoLetto) return
+        esitoAggiornamentoLetto = true
+        try {
+            val t = adb.esegui("cat /data/local/tmp/claudetelefono_u.log 2>/dev/null; rm -f /data/local/tmp/claudetelefono_u.log", 15).second.trim()
+            if (t.isNotEmpty()) Rapporti.invia(this, "aggiornamento_esito", t)
+        } catch (_: Throwable) {}
     }
 
     // Riaccende il debug USB/Wi-Fi dopo un riavvio (serve WRITE_SECURE_SETTINGS, concesso via ADB).

@@ -1,5 +1,9 @@
 # Claude Telefono - novità
 
+## 0.2.5
+- Aggiornamento automatico verificato: controlla che l'installazione sia partita, ritenta, e manda l'esito nei rapporti.
+- Controllo di salute ogni 30 minuti: allarme nei rapporti se batteria bassa, batteria calda o poco spazio; riepilogo ogni 6 ore.
+
 ## 0.2.4
 - Lo stato "Errore ponte" sparisce da solo appena il collegamento torna normale.
 

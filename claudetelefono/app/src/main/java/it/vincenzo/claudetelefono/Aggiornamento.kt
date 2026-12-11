@@ -49,12 +49,14 @@ object Aggiornamento {
             return Pair(125, "copia sul telefono diversa dall'originale (atteso $h, trovato ${risposta.trim().take(80)})")
         }
         Rapporti.inviaSubito(ctx, "aggiornamento_avviato", "url=$url\nbyte=${f.length()}\nsha256=$h")
-        adb.esegui(
-            "setsid sh -c 'pm install -r $TMP > $LOG 2>&1; " +
-                "am start-foreground-service -n ${ctx.packageName}/.PonteService >> $LOG 2>&1; rm -f $TMP' " +
-                "</dev/null >/dev/null 2>&1 &",
-            20
-        )
+        val installa = "pm install -r $TMP > $LOG 2>&1; am start-foreground-service -n ${ctx.packageName}/.PonteService >> $LOG 2>&1; rm -f $TMP"
+        // Parte staccato e si controlla che sia davvero partito (il log compare subito); se no, secondo tentativo con nohup.
+        var avviato = false
+        for (avvio in listOf("setsid sh -c '$installa'", "nohup sh -c '$installa'")) {
+            val r = adb.esegui("rm -f $LOG; $avvio </dev/null >/dev/null 2>&1 & sleep 3; [ -e $LOG ] && echo AVVIATO || echo NO", 20).second
+            if (r.contains("AVVIATO")) { avviato = true; break }
+        }
+        if (!avviato) return Pair(123, "installazione NON partita dopo due tentativi: APK pronto in $TMP, riprova")
         return Pair(0, "scaricato ${f.length()} byte, sha256 $h; installazione avviata: l'app si riavvia da sola (esito in $LOG)")
     }
 }

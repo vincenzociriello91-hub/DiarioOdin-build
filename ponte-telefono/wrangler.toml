@@ -1,0 +1,18 @@
+# Ponte Claude <-> Pixel 8 Pro (app ClaudeTelefono). Pubblicato da .github/workflows/ponte-telefono.yml.
+# HASH_MCP e' l'impronta sha256 del percorso del connettore: il valore vero sta solo nel link che Vincenzo aggiunge in Claude.
+name = "telefono-ponte"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+account_id = "bfcba49d9ccdfabba0b16c67d9d65ed3"   # ID account di Vincenzo (non e' un segreto)
+
+[[durable_objects.bindings]]
+name = "PONTE"
+class_name = "Ponte"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ponte"]
+
+[vars]
+HASH_MCP = "b61a3b11027bb1e4a32a97a8e0e846f6b1fd1e1aecb9fe2f4b0ce437d4edbe9b"

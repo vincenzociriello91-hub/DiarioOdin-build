@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.2.2
+- Corretto il crash all'apertura (cancellazione del canale di notifica mentre il servizio era attivo).
+
 ## 0.2.1
 - Il servizio parte da solo all'apertura dell'app e si riavvia dopo un aggiornamento.
 - Tolta la doppia scritta in alto.

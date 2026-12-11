@@ -42,7 +42,6 @@ class PonteService : Service() {
 
     private fun avviaInPrimoPiano(testo: String) {
         val nm = getSystemService(NotificationManager::class.java)
-        nm.deleteNotificationChannel("ponte")
         // importanza minima: niente suono, niente icona nella barra di stato, scheda piccola in fondo alle notifiche
         nm.createNotificationChannel(NotificationChannel(CANALE, "Claude Telefono (in ascolto)", NotificationManager.IMPORTANCE_MIN))
         val n = costruisciNotifica(testo)

@@ -1,5 +1,5 @@
-data: 2026-12-11T12:54:00Z
-commit: 78fbba11f438026e20e15c2ac4b8377014545be6
+data: 2026-12-11T13:00:54Z
+commit: 1bdf163ea85c44f0a0abdcee87a9cb5769a15517
 esito: success
 --- ultime 150 righe del log
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -23,47 +23,45 @@ Daemon will be stopped at the end of the build
 > Task :app:preReleaseUnitTestBuild UP-TO-DATE
 > Task :app:javaPreCompileRelease
 > Task :app:javaPreCompileReleaseUnitTest
-> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseNativeLibs
-> Task :app:checkReleaseDuplicateClasses
+> Task :app:processReleaseManifestForPackage
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseArtProfile
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
+> Task :app:mergeReleaseAssets
 > Task :app:processReleaseResources
 > Task :app:extractReleaseNativeSymbolTables
-> Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
-> Task :app:optimizeReleaseResources
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
 > Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseKotlin
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-    1. Kotlin compile daemon is ready
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:57:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:58:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:59:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:60:18 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:60:58 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/PonteService.kt:58:42 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/PonteService.kt:57:42 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
 
 > Task :app:compileReleaseJavaWithJavac
-> Task :app:bundleReleaseClassesToRuntimeJar
 > Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
 > Task :app:processReleaseJavaRes
 > Task :app:compileReleaseUnitTestKotlin
 > Task :app:dexBuilderRelease
@@ -77,7 +75,7 @@ w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796993617033.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796994031710.json
 
 BUILD SUCCESSFUL in 26s
 51 actionable tasks: 51 executed

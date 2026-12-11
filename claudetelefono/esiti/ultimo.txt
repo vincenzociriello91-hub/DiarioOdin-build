@@ -1,5 +1,5 @@
-data: 2026-12-11T14:03:56Z
-commit: d21db25f1e9125cf7c4da482a7dc4a741245e955
+data: 2026-12-11T14:19:15Z
+commit: be8d95e758585afa631e43f93a7ae94e51e62929
 esito: success
 --- ultime 150 righe del log
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -24,18 +24,18 @@ Daemon will be stopped at the end of the build
 > Task :app:javaPreCompileReleaseUnitTest
 > Task :app:javaPreCompileRelease
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseNativeLibs
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:desugarReleaseFileDependencies
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseNativeLibs
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:mergeReleaseStartupProfile
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseArtProfile
 > Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -44,38 +44,38 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:processReleaseResources
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
-> Task :app:optimizeReleaseResources
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
 > Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseKotlin
-w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:57:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:58:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:59:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:60:18 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:60:58 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:58:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:59:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:60:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:61:18 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:61:58 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/PonteService.kt:64:42 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
 
 > Task :app:compileReleaseJavaWithJavac
-> Task :app:bundleReleaseClassesToRuntimeJar
 > Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
 > Task :app:processReleaseJavaRes
-> Task :app:dexBuilderRelease
-> Task :app:mergeReleaseGlobalSynthetics
-> Task :app:mergeReleaseJavaResource
 > Task :app:compileReleaseUnitTestKotlin
+> Task :app:dexBuilderRelease
 > Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
 > Task :app:processReleaseUnitTestJavaRes
-> Task :app:mergeDexRelease
 > Task :app:testReleaseUnitTest
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796997806393.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796998731455.json
 
-BUILD SUCCESSFUL in 32s
+BUILD SUCCESSFUL in 26s
 51 actionable tasks: 51 executed

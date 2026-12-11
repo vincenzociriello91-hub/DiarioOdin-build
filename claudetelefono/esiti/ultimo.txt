@@ -1,5 +1,5 @@
-data: 2026-12-11T13:00:54Z
-commit: 1bdf163ea85c44f0a0abdcee87a9cb5769a15517
+data: 2026-12-11T13:07:11Z
+commit: 3a89fabfb45b6f34be1d6da714a64a62f45de121
 esito: success
 --- ultime 150 righe del log
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -24,24 +24,24 @@ Daemon will be stopped at the end of the build
 > Task :app:javaPreCompileRelease
 > Task :app:javaPreCompileReleaseUnitTest
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:processReleaseManifestForPackage
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseNativeLibs
-> Task :app:mergeReleaseArtProfile
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:mergeReleaseAssets
-> Task :app:processReleaseResources
 > Task :app:extractReleaseNativeSymbolTables
-> Task :app:compressReleaseAssets
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseArtProfile
+> Task :app:processReleaseResources
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
@@ -75,7 +75,7 @@ w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796994031710.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796994405167.json
 
-BUILD SUCCESSFUL in 26s
+BUILD SUCCESSFUL in 29s
 51 actionable tasks: 51 executed

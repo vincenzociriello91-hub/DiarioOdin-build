@@ -1,6 +1,5 @@
-# Manutenzione Pixel 8 Pro - 2026-12-11
-- Stato: collegato, app 0.2.7, acceso da 2g19h.
-- Salute: batteria 38% (non in carica), temp ok (batteria 25C), spazio libero 45 GB, RAM disponibile ~2.9 GB.
-- Crash PonteService (deleteNotificationChannel) delle 13:59 gia' risolto con 0.2.7.
-- Fatto: pm trim-caches 60G (spazio >15 GB, solo prudenza).
-- Proposte per Vincenzo: nessuna urgente; mettere in carica se serve.
+# Manutenzione 2026-12-11 23:20
+- Stato: telefono collegato (contatto 18 s fa), app 0.3.5, su da 3g 3h.
+- Batteria 14%, non in carica (allarme 10% alle 21:51). Temp batteria 25C, RAM ok, spazio libero 49 GB.
+- Cache pulita oggi (21:51), nessuna azione necessaria. Crash PonteService delle 13:59: vecchio, nessuno nuovo.
+- Proposta a Vincenzo: mettere il telefono in carica.

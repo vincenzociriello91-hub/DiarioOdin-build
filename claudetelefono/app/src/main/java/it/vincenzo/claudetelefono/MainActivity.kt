@@ -52,6 +52,7 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         Rapporti.installaGestoreCrash(this)
+        try { PonteService.avvia(this) } catch (_: Throwable) {}
         scuro = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         window.statusBarColor = sfondo
         window.navigationBarColor = sfondo

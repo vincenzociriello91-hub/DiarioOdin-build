@@ -1,5 +1,9 @@
 # Claude Telefono - novità
 
+## 0.2.1
+- Il servizio parte da solo all'apertura dell'app e si riavvia dopo un aggiornamento.
+- Tolta la doppia scritta in alto.
+
 ## 0.2.0
 - Aggiornamento automatico: Claude scarica e installa la nuova versione da solo (comando @aggiorna), senza tocchi tuoi.
 - Corretta l'attesa di 120 secondi su alcuni comandi.

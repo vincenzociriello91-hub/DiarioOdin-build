@@ -81,17 +81,14 @@ class PonteService : Service() {
         var fallimenti = 0
         while (attivo) {
             try {
+                // ADB giu': riprova in background ma continua a parlare col ponte (dati mobili).
                 if (!adb.isConnected && !adb.collegaLocale()) {
                     collegato = false
-                    stato("ADB non collegato: serve il pairing o un Wi-Fi")
+                    riattivaDebug()
                     val w = adb.collegaWifi(this)
-                    if (w != 1) {
-                        stato(if (w == -1) "Serve il pairing (Opzioni sviluppatore)" else "Debug Wi-Fi non raggiungibile")
-                        Thread.sleep(15000)
-                        continue
-                    }
-                }
-                if (!collegato) { collegato = true; stato("Collegato, in ascolto") }
+                    if (w == 1) { collegato = true; stato("Collegato, in ascolto") }
+                    else stato(if (w == -1) "Serve il pairing (Opzioni sviluppatore)" else "ADB giu': riprovo")
+                } else if (!collegato) { collegato = true; stato("Collegato, in ascolto") }
                 val lavoro = Ponte.prossimo(this)
                 fallimenti = 0
                 if (lavoro == null) continue
@@ -107,6 +104,15 @@ class PonteService : Service() {
         }
     }
 
+    // Riaccende il debug USB/Wi-Fi dopo un riavvio (serve WRITE_SECURE_SETTINGS, concesso via ADB).
+    private fun riattivaDebug() {
+        try {
+            val r = contentResolver
+            android.provider.Settings.Global.putInt(r, android.provider.Settings.Global.ADB_ENABLED, 1)
+            android.provider.Settings.Global.putInt(r, "adb_wifi_enabled", 1)
+        } catch (_: Throwable) {}
+    }
+
     private fun eseguiLavoro(adb: AdbManager, lavoro: Ponte.Lavoro) {
         val inizio = System.currentTimeMillis()
         // Seconda barriera: anche se il ponte lo lascia passare, un comando irreversibile parte solo con la conferma.
@@ -116,7 +122,8 @@ class PonteService : Service() {
             return
         }
         val (uscita, testo) = try {
-            if (lavoro.script.startsWith("@aggiorna ")) Aggiornamento.esegui(this, adb, lavoro.script.removePrefix("@aggiorna ").trim())
+            if (!adb.isConnected && !adb.collegaLocale()) Pair(127, "ADB non collegato sul telefono (riprovo in background): ripeti tra poco")
+            else if (lavoro.script.startsWith("@aggiorna ")) Aggiornamento.esegui(this, adb, lavoro.script.removePrefix("@aggiorna ").trim())
             else adb.esegui(lavoro.script, Config.COMANDO_MAX_SECONDI)
         } catch (e: Throwable) {
             Pair(125, "errore: ${e.message}")

@@ -1,5 +1,10 @@
 # Claude Telefono - novità
 
+## 0.2.3
+- Resta in contatto col ponte anche se l'ADB cade (funziona con soli dati mobili).
+- Riaccende da solo debug USB/Wi-Fi dopo un riavvio (permesso WRITE_SECURE_SETTINGS).
+- Se l'ADB è giù, i comandi ricevono un errore chiaro invece di bloccarsi.
+
 ## 0.2.2
 - Corretto il crash all'apertura (cancellazione del canale di notifica mentre il servizio era attivo).
 

@@ -20,7 +20,7 @@ Se isKeyguardShowing=true il telefono e' bloccato: Claude non inserisce PIN, ser
     monkey -p NOME.PACCHETTO -c android.intent.category.LAUNCHER 1
     am force-stop NOME.PACCHETTO        (chiude un'app)
 
-## Tocchi, scorrimenti, testo (collaudato a telefono sbloccato il 11/12/2026)
+## Tocchi, scorrimenti, testo (collaudato a telefono sbloccato il 11/12/2026: tap sulla barra di ricerca di Impostazioni, input text "batteria", risultati letti con uiautomator)
     input tap X Y
     input swipe X1 Y1 X2 Y2 300
     input text "ciao"        (spazi come %s)
@@ -39,3 +39,9 @@ Misura del 11/12/2026: 15,2 mAh in 6 ore di batteria (include le prove).
 
 ## Non permesso dal sistema di controllo
 pm trim-caches (pulizia cache) e' stato bloccato dal classificatore di sicurezza di questa sessione: serve il si' esplicito di Vincenzo.
+
+## Controllo di salute automatico (app 0.2.5)
+Ogni 30 minuti l'app controlla batteria (<=15% senza carica), temperatura batteria (>=45 C) e spazio (<3 GB): rapporto allarme_salute. Riepilogo "salute" ogni 6 ore. Si leggono con telefono_rapporti.
+
+## Aggiornamento automatico (app 0.2.5)
+@aggiorna URL: controlla che l'installazione parta (ritenta con nohup) e manda il rapporto aggiornamento_esito.

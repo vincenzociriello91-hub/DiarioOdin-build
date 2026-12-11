@@ -15,12 +15,12 @@ Se isKeyguardShowing=true il telefono e' bloccato: Claude non inserisce PIN, ser
     input keyevent 224    (accende)
     input keyevent 223    (spegne)   - NON usare 26: e' un interruttore.
 
-## Aprire app e pagine (da collaudare a telefono sbloccato)
+## Aprire app e pagine (collaudato a telefono sbloccato il 11/12/2026)
     am start -a android.intent.action.VIEW -d "https://esempio.it"
     monkey -p NOME.PACCHETTO -c android.intent.category.LAUNCHER 1
     am force-stop NOME.PACCHETTO        (chiude un'app)
 
-## Tocchi, scorrimenti, testo (da collaudare a telefono sbloccato)
+## Tocchi, scorrimenti, testo (collaudato a telefono sbloccato il 11/12/2026)
     input tap X Y
     input swipe X1 Y1 X2 Y2 300
     input text "ciao"        (spazi come %s)

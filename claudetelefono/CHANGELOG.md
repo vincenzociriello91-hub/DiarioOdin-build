@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.2
+- Widget per la schermata home: un riquadro con 4 pulsanti (Pulisci, Risparmio ON, Risparmio OFF, Stato). Si aggiunge dal pulsante "Aggiungi il widget" nell'app (Android chiede conferma) oppure dal menu widget della home. Ogni tocco esegue l'azione e manda un rapporto.
+
 ## 0.3.1
 - Scorciatoie: tenendo premuta l'icona dell'app compaiono 4 azioni (Pulisci telefono, Risparmio energetico ON/OFF, Stato telefono); dalla schermata dell'app si possono aggiungere come pulsanti sulla home. Ogni tocco esegue l'azione, mostra un messaggio breve e manda un rapporto "scorciatoia".
 

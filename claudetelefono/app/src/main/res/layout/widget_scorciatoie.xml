@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:padding="6dp"
+    android:background="@drawable/widget_sfondo">
+    <LinearLayout android:id="@+id/w_pulisci" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_pulisci" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Pulisci" android:textColor="#FFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/w_on" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_risparmio" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Risparmio ON" android:textColor="#FFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/w_off" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_risparmio" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Risparmio OFF" android:textColor="#FFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/w_salute" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_salute" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Stato" android:textColor="#FFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

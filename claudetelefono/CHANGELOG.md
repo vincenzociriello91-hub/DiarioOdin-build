@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.9
+- @chrome: Chrome in secondo piano viene congelato da Android e non risponde: se non risponde in 4 secondi l'app lo porta davanti e riprova. Lo stream chiuso da Chrome non e' piu' un errore.
+
 ## 0.3.8
 - @chrome raw: diagnosi della risposta di Chrome.
 

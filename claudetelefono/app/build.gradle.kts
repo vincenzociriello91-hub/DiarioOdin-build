@@ -11,8 +11,8 @@ android {
         applicationId = "it.vincenzo.claudetelefono"
         minSdk = 30   // il Debug Wi-Fi esiste da Android 11
         targetSdk = 35
-        versionCode = 21
-        versionName = "0.3.8"
+        versionCode = 22
+        versionName = "0.3.9"
     }
 
     // La chiave sta nel repository (keystore.b64, decodificata dalla workflow): il repo e' pubblico e l'APK serve solo a Vincenzo.

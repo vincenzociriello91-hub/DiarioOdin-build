@@ -57,6 +57,10 @@ object Chrome {
         }
     }
 
+    // lo stream ADB lancia IOException("Stream closed") invece di -1 quando Chrome chiude: lo si tratta come fine
+    private fun byte(i: InputStream): Int = try { i.read() } catch (_: java.io.IOException) { -1 }
+    private fun blocco(i: InputStream, b: ByteArray, da: Int, n: Int): Int = try { i.read(b, da, n) } catch (_: java.io.IOException) { -1 }
+
     private fun conTempo(secondi: Long, lavoro: () -> String): String {
         var r = "tempo scaduto"
         val t = Thread { r = try { lavoro() } catch (e: Throwable) { "errore: ${e.message}" } }
@@ -71,11 +75,11 @@ object Chrome {
             // Chrome non chiude la connessione: si legge fino a Content-Length
             val i = s.openInputStream()
             val testa = StringBuilder()
-            while (!testa.endsWith("\r\n\r\n")) { val b = i.read(); if (b < 0) break; testa.append(b.toChar()) }
+            while (!testa.endsWith("\r\n\r\n")) { val b = byte(i); if (b < 0) break; testa.append(b.toChar()) }
             val len = Regex("Content-Length:\\s*(\\d+)", RegexOption.IGNORE_CASE).find(testa)?.groupValues?.get(1)?.toInt() ?: 0
             val buf = ByteArray(len)
             var o = 0
-            while (o < len) { val n = i.read(buf, o, len - o); if (n < 0) break; o += n }
+            while (o < len) { val n = blocco(i, buf, o, len - o); if (n < 0) break; o += n }
             return String(buf, 0, o, Charsets.UTF_8)
         } finally { try { s.close() } catch (_: Throwable) {} }
     }
@@ -89,6 +93,10 @@ object Chrome {
         val a = arg.trim()
         if (a.isEmpty()) return Pair(2, "uso: @chrome tabs | @chrome <js> | @chrome N|<js>")
         return try {
+            if (conTempo(4) { paginaHttp(adb, "/json/version") } == "tempo scaduto") {
+                adb.esegui("am start -n com.android.chrome/com.google.android.apps.chrome.Main </dev/null", 10)
+                Thread.sleep(2500)
+            }
             val pagine = conTempo(15) { pagineLocali(adb).mapIndexed { i, p -> "$i|${p.optString("title")}|${p.optString("url")}" }.joinToString("\n").ifEmpty { "nessuna pagina locale aperta" } }
             if (a == "tabs") return Pair(0, pagine)
             if (a == "raw") return Pair(0, grezzo(adb))

@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.8
+- @chrome raw: diagnosi della risposta di Chrome.
+
 ## 0.3.7
 - @chrome: legge la risposta di Chrome fino a Content-Length (Chrome non chiude la connessione e il comando andava in tempo scaduto).
 

@@ -91,12 +91,30 @@ object Chrome {
         return try {
             val pagine = conTempo(15) { pagineLocali(adb).mapIndexed { i, p -> "$i|${p.optString("title")}|${p.optString("url")}" }.joinToString("\n").ifEmpty { "nessuna pagina locale aperta" } }
             if (a == "tabs") return Pair(0, pagine)
+            if (a == "raw") return Pair(0, grezzo(adb))
             val m = Regex("^(\\d+)\\|(.*)$", RegexOption.DOT_MATCHES_ALL).find(a)
             val n = m?.groupValues?.get(1)?.toInt() ?: 0
             val js = m?.groupValues?.get(2) ?: a
             if (espressioneVietata(js)) return Pair(126, "BLOCCATO: password, cookie e storage non si leggono")
             Pair(0, conTempo(30) { valuta(adb, n, js) })
         } catch (e: Throwable) { Pair(125, "errore: ${e.message}") }
+    }
+
+    // diagnosi: cosa risponde Chrome a una richiesta semplice
+    private fun grezzo(adb: AdbManager): String {
+        val s = adb.openStream(SOCKET)
+        val out = StringBuilder()
+        try {
+            val buf = ByteArray(400)
+            var n = -2
+            val t = Thread { n = try { s.openInputStream().read(buf) } catch (e: Throwable) { out.append("lettura: ${e.message}\n"); -3 } }
+            t.isDaemon = true; t.start()
+            s.openOutputStream().apply { write("GET /json/version HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n".toByteArray()); flush() }
+            t.join(6000)
+            out.append("byte letti=$n\n").append(if (n > 0) String(buf, 0, n) else "")
+        } catch (e: Throwable) { out.append("errore: ${e.message}") }
+        finally { try { s.close() } catch (_: Throwable) {} }
+        return out.toString()
     }
 
     private fun valuta(adb: AdbManager, n: Int, js: String): String {

@@ -1,3 +1,3 @@
-# Manutenzione 2026-12-12 07:20
-- Stato: collegato, app 0.3.5, batteria 3% NON in carica (25,5C), spazio 49 GB, RAM ok; cache pulita alle 03:01, nessun intervento. Due errori del ponte isolati (500 alle 03:44, timeout alle 05:33), poi di nuovo collegato.
-- Proposta a Vincenzo: mettere subito in carica (notifica inviata). Se si spegne, dopo il riavvio serve il Wi-Fi per riconnettersi.
+# Manutenzione 2026-12-12 15:18 UTC
+- Stato: tutto a posto. Collegato, app 0.3.10, batteria 59% (25,5 C), spazio 49 GB, RAM ok, cache pulita oggi alle 10:31. Errori ponte isolati (500 e un timeout), poi riconnesso. Nessun intervento.
+- Proposte: nessuna.

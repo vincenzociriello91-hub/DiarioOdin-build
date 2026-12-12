@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.10
+- @chrome: richiesta HTTP/1.1 (con HTTP/1.0 Chrome non manda la lunghezza) e Chrome portato davanti anche dopo un errore di apertura.
+
 ## 0.3.9
 - @chrome: Chrome in secondo piano viene congelato da Android e non risponde: se non risponde in 4 secondi l'app lo porta davanti e riprova. Lo stream chiuso da Chrome non e' piu' un errore.
 

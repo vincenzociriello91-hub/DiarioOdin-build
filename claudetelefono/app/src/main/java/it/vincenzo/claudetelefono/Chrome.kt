@@ -71,7 +71,7 @@ object Chrome {
     private fun paginaHttp(adb: AdbManager, percorso: String): String {
         val s = adb.openStream(SOCKET)
         try {
-            s.openOutputStream().apply { write("GET $percorso HTTP/1.0\r\nHost: localhost\r\n\r\n".toByteArray()); flush() }
+            s.openOutputStream().apply { write("GET $percorso HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n".toByteArray()); flush() }
             // Chrome non chiude la connessione: si legge fino a Content-Length
             val i = s.openInputStream()
             val testa = StringBuilder()
@@ -93,7 +93,7 @@ object Chrome {
         val a = arg.trim()
         if (a.isEmpty()) return Pair(2, "uso: @chrome tabs | @chrome <js> | @chrome N|<js>")
         return try {
-            if (conTempo(4) { paginaHttp(adb, "/json/version") } == "tempo scaduto") {
+            if (conTempo(4) { paginaHttp(adb, "/json/version") }.let { it == "tempo scaduto" || it.startsWith("errore") || it.isEmpty() }) {
                 adb.esegui("am start -n com.android.chrome/com.google.android.apps.chrome.Main </dev/null", 10)
                 Thread.sleep(2500)
             }

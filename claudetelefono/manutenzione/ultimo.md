@@ -1,5 +1,3 @@
-# Manutenzione 2026-12-11 23:20
-- Stato: telefono collegato (contatto 18 s fa), app 0.3.5, su da 3g 3h.
-- Batteria 14%, non in carica (allarme 10% alle 21:51). Temp batteria 25C, RAM ok, spazio libero 49 GB.
-- Cache pulita oggi (21:51), nessuna azione necessaria. Crash PonteService delle 13:59: vecchio, nessuno nuovo.
-- Proposta a Vincenzo: mettere il telefono in carica.
+# Manutenzione 2026-12-12 07:20
+- Stato: collegato, app 0.3.5, batteria 3% NON in carica (25,5C), spazio 49 GB, RAM ok; cache pulita alle 03:01, nessun intervento. Due errori del ponte isolati (500 alle 03:44, timeout alle 05:33), poi di nuovo collegato.
+- Proposta a Vincenzo: mettere subito in carica (notifica inviata). Se si spegne, dopo il riavvio serve il Wi-Fi per riconnettersi.

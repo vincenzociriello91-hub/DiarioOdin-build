@@ -1,5 +1,5 @@
-data: 2026-12-12T08:51:57Z
-commit: 9738e2f9ad82e26ff5ceb8d02171a49ce2a2651f
+data: 2026-12-12T08:54:38Z
+commit: b2d95cfd574e327b8f097523b9945a6cf5c31631
 esito: success
 --- ultime 150 righe del log
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
@@ -21,39 +21,37 @@ Daemon will be stopped at the end of the build
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:preReleaseUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileRelease
 > Task :app:javaPreCompileReleaseUnitTest
-> Task :app:mergeReleaseJniLibFolders
+> Task :app:javaPreCompileRelease
 > Task :app:processReleaseManifestForPackage
-> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseJniLibFolders
 > Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeReleaseStartupProfile
+> Task :app:checkReleaseDuplicateClasses
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:mergeReleaseStartupProfile
-> Task :app:checkReleaseDuplicateClasses
+> Task :app:processReleaseResources
 > Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:processReleaseResources
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
 > Task :app:optimizeReleaseResources
+> Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseKotlin
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-    1. Kotlin compile daemon is ready
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:58:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:59:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app/src/main/java/it/vincenzo/claudetelefono/MainActivity.kt:60:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
@@ -77,7 +75,7 @@ w: file:///home/runner/work/DiarioOdin-build/DiarioOdin-build/claudetelefono/app
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797065484986.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797065642216.json
 
-BUILD SUCCESSFUL in 36s
+BUILD SUCCESSFUL in 41s
 51 actionable tasks: 51 executed

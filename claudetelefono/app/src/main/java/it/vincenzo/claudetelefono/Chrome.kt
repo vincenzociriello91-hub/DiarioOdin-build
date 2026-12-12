@@ -68,8 +68,15 @@ object Chrome {
         val s = adb.openStream(SOCKET)
         try {
             s.openOutputStream().apply { write("GET $percorso HTTP/1.0\r\nHost: localhost\r\n\r\n".toByteArray()); flush() }
-            val tutto = s.openInputStream().readBytes().toString(Charsets.UTF_8)
-            return tutto.substringAfter("\r\n\r\n")
+            // Chrome non chiude la connessione: si legge fino a Content-Length
+            val i = s.openInputStream()
+            val testa = StringBuilder()
+            while (!testa.endsWith("\r\n\r\n")) { val b = i.read(); if (b < 0) break; testa.append(b.toChar()) }
+            val len = Regex("Content-Length:\\s*(\\d+)", RegexOption.IGNORE_CASE).find(testa)?.groupValues?.get(1)?.toInt() ?: 0
+            val buf = ByteArray(len)
+            var o = 0
+            while (o < len) { val n = i.read(buf, o, len - o); if (n < 0) break; o += n }
+            return String(buf, 0, o, Charsets.UTF_8)
         } finally { try { s.close() } catch (_: Throwable) {} }
     }
 

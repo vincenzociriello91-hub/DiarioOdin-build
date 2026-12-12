@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.7
+- @chrome: legge la risposta di Chrome fino a Content-Length (Chrome non chiude la connessione e il comando andava in tempo scaduto).
+
 ## 0.3.6
 - Comando @chrome: legge e usa le pagine aperte in Chrome del telefono (DevTools), solo reti locali (pannelli di router e ripetitori). `@chrome tabs`, `@chrome <js>`, `@chrome N|<js>`. Mai siti esterni; password, cookie e storage sono bloccati.
 

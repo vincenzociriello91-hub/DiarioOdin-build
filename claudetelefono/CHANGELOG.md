@@ -1,5 +1,8 @@
 # Claude Telefono - novità
 
+## 0.3.6
+- Comando @chrome: legge e usa le pagine aperte in Chrome del telefono (DevTools), solo reti locali (pannelli di router e ripetitori). `@chrome tabs`, `@chrome <js>`, `@chrome N|<js>`. Mai siti esterni; password, cookie e storage sono bloccati.
+
 ## 0.3.5
 - Widget dinamico: Pulisci mostra la RAM libera; Risparmio si colora di verde e cambia testo (ON/OFF) e icona piena o attenuata; Suoneria cambia icona e testo (suoneria, vibrazione, silenzioso). Si aggiorna da solo quando cambia lo stato (anche se lo cambi a mano), quando accendi lo schermo e dopo ogni azione.
 

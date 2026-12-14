@@ -40,3 +40,10 @@ impronta da confrontare con quella della Odin quando avrà questo kernel
 > CONFIG_TCP_CONG_BBR=y
 versione: 5.15.227-g63a2a13a4f71
 fase prepara: OK
+=== fase costruisci | 19:52 UTC ===
+compilato in 23 min
+Image: 50903552 byte | Linux version 5.15.227-g63a2a13a4f71 (runner@runnervmdxvd2) (Android (15682573, +pgo, +bol
+simboli esportati: 15540 | futex_waitv: 1 | BBR: 1
+AnyKernel3: 41f04bd
+pacchetto: Odin2Portal-kernel-5.15.227-g63a2a13a4f71-misura.zip | 25055148 byte | sha256 0343ae8eb67ce0510f6e53d62bb459596d9840ad1a3ba5db88f7111606bb756f
+fase costruisci: OK
